@@ -49,8 +49,18 @@
             doorTimerUp = new System.Windows.Forms.Timer(components);
             top_lift_call = new Button();
             bottom_lift_call = new Button();
+            button3 = new Button();
+            label1 = new Label();
+            button4 = new Button();
+            button5 = new Button();
+            label2 = new Label();
+            lblStatus = new Label();
             button1 = new Button();
             button2 = new Button();
+            button6 = new Button();
+            button7 = new Button();
+            btnDelete = new Button();
+            label3 = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGridViewLogs).BeginInit();
             SuspendLayout();
             // 
@@ -70,7 +80,7 @@
             btnUp.BackgroundImage = Properties.Resources.firstfloorbutton;
             btnUp.BackgroundImageLayout = ImageLayout.Stretch;
             btnUp.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnUp.Location = new Point(460, 483);
+            btnUp.Location = new Point(638, 232);
             btnUp.Name = "btnUp";
             btnUp.Size = new Size(69, 62);
             btnUp.TabIndex = 1;
@@ -82,22 +92,23 @@
             btnDown.BackgroundImage = Properties.Resources.Groundfloorbutton;
             btnDown.BackgroundImageLayout = ImageLayout.Stretch;
             btnDown.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDown.Location = new Point(447, 129);
+            btnDown.Location = new Point(722, 232);
             btnDown.Name = "btnDown";
-            btnDown.Size = new Size(69, 68);
+            btnDown.Size = new Size(69, 62);
             btnDown.TabIndex = 2;
             btnDown.UseVisualStyleBackColor = true;
             btnDown.Click += btnDown_Click;
             // 
             // btnExit
             // 
+            btnExit.BackColor = Color.Gray;
             btnExit.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnExit.Location = new Point(558, 292);
+            btnExit.Location = new Point(601, 491);
             btnExit.Name = "btnExit";
-            btnExit.Size = new Size(69, 46);
+            btnExit.Size = new Size(100, 46);
             btnExit.TabIndex = 3;
             btnExit.Text = "Exit";
-            btnExit.UseVisualStyleBackColor = true;
+            btnExit.UseVisualStyleBackColor = false;
             btnExit.Click += btnExit_Click;
             // 
             // liftTimer
@@ -131,7 +142,7 @@
             btnOpen.BackgroundImage = Properties.Resources.opendoorbutton;
             btnOpen.BackgroundImageLayout = ImageLayout.Stretch;
             btnOpen.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnOpen.Location = new Point(422, 405);
+            btnOpen.Location = new Point(638, 313);
             btnOpen.Name = "btnOpen";
             btnOpen.Size = new Size(69, 58);
             btnOpen.TabIndex = 6;
@@ -143,7 +154,7 @@
             btnClose.BackgroundImage = Properties.Resources.closedoorsbutton;
             btnClose.BackgroundImageLayout = ImageLayout.Stretch;
             btnClose.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnClose.Location = new Point(497, 405);
+            btnClose.Location = new Point(722, 313);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(69, 58);
             btnClose.TabIndex = 7;
@@ -157,11 +168,11 @@
             // dataGridViewLogs
             // 
             dataGridViewLogs.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewLogs.Dock = DockStyle.Right;
-            dataGridViewLogs.Location = new Point(700, 0);
+            dataGridViewLogs.GridColor = SystemColors.HighlightText;
+            dataGridViewLogs.Location = new Point(866, 90);
             dataGridViewLogs.Name = "dataGridViewLogs";
             dataGridViewLogs.RowHeadersWidth = 51;
-            dataGridViewLogs.Size = new Size(308, 591);
+            dataGridViewLogs.Size = new Size(355, 501);
             dataGridViewLogs.TabIndex = 8;
             // 
             // liftTimerDown
@@ -183,7 +194,7 @@
             // 
             toprightdoor.BackgroundImage = Properties.Resources.lift_door_right;
             toprightdoor.BackgroundImageLayout = ImageLayout.Stretch;
-            toprightdoor.Location = new Point(229, 0);
+            toprightdoor.Location = new Point(229, -1);
             toprightdoor.Name = "toprightdoor";
             toprightdoor.Size = new Size(110, 222);
             toprightdoor.TabIndex = 10;
@@ -194,7 +205,7 @@
             Close_Up.BackgroundImage = Properties.Resources.closedoorsbutton;
             Close_Up.BackgroundImageLayout = ImageLayout.Stretch;
             Close_Up.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            Close_Up.Location = new Point(488, 31);
+            Close_Up.Location = new Point(504, 518);
             Close_Up.Name = "Close_Up";
             Close_Up.Size = new Size(69, 58);
             Close_Up.TabIndex = 12;
@@ -206,7 +217,7 @@
             Open_Up.BackgroundImage = Properties.Resources.opendoorbutton;
             Open_Up.BackgroundImageLayout = ImageLayout.Stretch;
             Open_Up.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            Open_Up.Location = new Point(413, 31);
+            Open_Up.Location = new Point(429, 518);
             Open_Up.Name = "Open_Up";
             Open_Up.Size = new Size(69, 58);
             Open_Up.TabIndex = 11;
@@ -221,9 +232,9 @@
             // 
             top_lift_call.BackgroundImage = Properties.Resources.icon;
             top_lift_call.BackgroundImageLayout = ImageLayout.Stretch;
-            top_lift_call.Location = new Point(27, 107);
+            top_lift_call.Location = new Point(345, 100);
             top_lift_call.Name = "top_lift_call";
-            top_lift_call.Size = new Size(59, 45);
+            top_lift_call.Size = new Size(34, 44);
             top_lift_call.TabIndex = 13;
             top_lift_call.Text = "\r\n";
             top_lift_call.UseVisualStyleBackColor = true;
@@ -233,42 +244,156 @@
             // 
             bottom_lift_call.BackgroundImage = Properties.Resources.icon;
             bottom_lift_call.BackgroundImageLayout = ImageLayout.Stretch;
-            bottom_lift_call.Location = new Point(27, 495);
+            bottom_lift_call.Location = new Point(350, 518);
             bottom_lift_call.Name = "bottom_lift_call";
-            bottom_lift_call.Size = new Size(59, 50);
+            bottom_lift_call.Size = new Size(34, 42);
             bottom_lift_call.TabIndex = 14;
             bottom_lift_call.UseVisualStyleBackColor = true;
             bottom_lift_call.Click += bottom_lift_call_Click;
             // 
+            // button3
+            // 
+            button3.BackColor = Color.Black;
+            button3.Location = new Point(597, 159);
+            button3.Name = "button3";
+            button3.Size = new Size(239, 262);
+            button3.TabIndex = 17;
+            button3.UseVisualStyleBackColor = false;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.BackColor = SystemColors.ButtonHighlight;
+            label1.Font = new Font("MS UI Gothic", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.Location = new Point(618, 125);
+            label1.Name = "label1";
+            label1.Size = new Size(198, 18);
+            label1.TabIndex = 18;
+            label1.Text = "Welcome to Lift Demo ";
+            label1.Click += label1_Click;
+            // 
+            // button4
+            // 
+            button4.BackgroundImage = Properties.Resources.outside_lift;
+            button4.BackgroundImageLayout = ImageLayout.Stretch;
+            button4.Location = new Point(-122, 302);
+            button4.Name = "button4";
+            button4.Size = new Size(713, 389);
+            button4.TabIndex = 19;
+            button4.Text = "button4";
+            button4.UseVisualStyleBackColor = true;
+            // 
+            // button5
+            // 
+            button5.BackgroundImage = Properties.Resources.outside_lift;
+            button5.BackgroundImageLayout = ImageLayout.Stretch;
+            button5.ForeColor = SystemColors.ButtonHighlight;
+            button5.Location = new Point(-121, -207);
+            button5.Name = "button5";
+            button5.Size = new Size(712, 491);
+            button5.TabIndex = 20;
+            button5.UseVisualStyleBackColor = true;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(810, 80);
+            label2.Name = "label2";
+            label2.Size = new Size(0, 20);
+            label2.TabIndex = 21;
+            label2.Click += label2_Click;
+            // 
+            // lblStatus
+            // 
+            lblStatus.AutoSize = true;
+            lblStatus.BackColor = Color.Black;
+            lblStatus.Font = new Font("Yu Gothic", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblStatus.ForeColor = Color.White;
+            lblStatus.Location = new Point(613, 189);
+            lblStatus.Name = "lblStatus";
+            lblStatus.Size = new Size(63, 22);
+            lblStatus.TabIndex = 28;
+            lblStatus.Text = "Status";
+            // 
             // button1
             // 
-            button1.Location = new Point(12, 434);
+            button1.BackgroundImage = Properties.Resources.side_right;
+            button1.BackgroundImageLayout = ImageLayout.Stretch;
+            button1.Location = new Point(336, -1);
             button1.Name = "button1";
-            button1.Size = new Size(90, 55);
-            button1.TabIndex = 15;
-            button1.Text = "Ground Floor";
+            button1.Size = new Size(110, 231);
+            button1.TabIndex = 22;
             button1.UseVisualStyleBackColor = true;
             // 
             // button2
             // 
-            button2.Location = new Point(13, 61);
+            button2.BackgroundImage = Properties.Resources.side_left;
+            button2.Location = new Point(-3, -1);
             button2.Name = "button2";
-            button2.Size = new Size(94, 40);
-            button2.TabIndex = 16;
-            button2.Text = "First Floor";
+            button2.Size = new Size(120, 231);
+            button2.TabIndex = 23;
             button2.UseVisualStyleBackColor = true;
+            // 
+            // button6
+            // 
+            button6.BackgroundImage = Properties.Resources.side_left;
+            button6.Location = new Point(-3, 361);
+            button6.Name = "button6";
+            button6.Size = new Size(120, 235);
+            button6.TabIndex = 25;
+            button6.UseVisualStyleBackColor = true;
+            // 
+            // button7
+            // 
+            button7.BackgroundImage = Properties.Resources.side_right;
+            button7.BackgroundImageLayout = ImageLayout.Stretch;
+            button7.Location = new Point(337, 362);
+            button7.Name = "button7";
+            button7.Size = new Size(110, 235);
+            button7.TabIndex = 24;
+            button7.UseVisualStyleBackColor = true;
+            // 
+            // btnDelete
+            // 
+            btnDelete.BackColor = Color.Red;
+            btnDelete.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDelete.ForeColor = SystemColors.ButtonHighlight;
+            btnDelete.Location = new Point(722, 491);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(114, 46);
+            btnDelete.TabIndex = 29;
+            btnDelete.Text = "Delete";
+            btnDelete.UseVisualStyleBackColor = false;
+            btnDelete.Click += btnDelete_Click;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label3.Location = new Point(929, 47);
+            label3.Name = "label3";
+            label3.Size = new Size(219, 31);
+            label3.TabIndex = 30;
+            label3.Text = "LIFT LOGS DISPLAY";
+            label3.TextAlign = ContentAlignment.TopCenter;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1008, 591);
-            Controls.Add(button2);
-            Controls.Add(button1);
+            BackColor = SystemColors.AppWorkspace;
+            ClientSize = new Size(1233, 591);
+            Controls.Add(label3);
+            Controls.Add(btnDelete);
+            Controls.Add(lblStatus);
             Controls.Add(bottom_lift_call);
+            Controls.Add(button6);
+            Controls.Add(button7);
+            Controls.Add(button2);
             Controls.Add(top_lift_call);
-            Controls.Add(Close_Up);
-            Controls.Add(Open_Up);
+            Controls.Add(button1);
+            Controls.Add(label2);
+            Controls.Add(label1);
             Controls.Add(toprightdoor);
             Controls.Add(topleftdoor);
             Controls.Add(dataGridViewLogs);
@@ -280,11 +405,17 @@
             Controls.Add(btnDown);
             Controls.Add(btnUp);
             Controls.Add(btnLift);
+            Controls.Add(button3);
+            Controls.Add(button5);
+            Controls.Add(button4);
+            Controls.Add(Close_Up);
+            Controls.Add(Open_Up);
             Name = "Form1";
             Text = "Form1";
             Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridViewLogs).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -308,7 +439,17 @@
         private System.Windows.Forms.Timer doorTimerUp;
         private Button top_lift_call;
         private Button bottom_lift_call;
+        private Button button3;
+        private Label label1;
+        private Button button4;
+        private Button button5;
+        private Label label2;
+        private Label lblStatus;
         private Button button1;
         private Button button2;
+        private Button button6;
+        private Button button7;
+        private Button btnDelete;
+        private Label label3;
     }
 }

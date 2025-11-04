@@ -68,5 +68,35 @@ namespace Lift_OOP_2337714
 				MessageBox.Show("Error loading logs from DB: " + ex.Message);
 			}
 		}
+
+		public void DeleteLogFromDB(DateTime logTime, string eventDescription)
+		{
+			try
+			{
+				using (SqlConnection conn = new SqlConnection(_connectionString))
+				{
+					conn.Open();
+					
+					string deleteQuery = @"DELETE FROM logs WHERE LogTime = @LogTime AND EventDescription = @EventDescription";
+					
+					using (SqlCommand cmd = new SqlCommand(deleteQuery, conn))
+					{
+						cmd.Parameters.AddWithValue("@LogTime", logTime);
+						cmd.Parameters.AddWithValue("@EventDescription", eventDescription);
+						
+						int rowsAffected = cmd.ExecuteNonQuery();
+						
+						if (rowsAffected == 0)
+						{
+							MessageBox.Show("Log entry not found in database.");
+						}
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show("Error deleting log from DB: " + ex.Message);
+			}
+		}
 	}
 }
